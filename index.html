@@ -581,6 +581,19 @@ body.lock{overflow:hidden}
 .marquee .ast{color:var(--accent);-webkit-text-stroke:0;font-size:clamp(18px,2vw,26px)}
 @keyframes marq{to{transform:translateX(-50%)}}
 
+/* ===== Unified beveled (chamfered) corner cards across sections ===== */
+.ba-card,.pillar,.net-card,.val-card,.region,.cc,.step,.svc-detail,.client-card,.logo-card,.faq-item{
+  --cut:16px;
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%);
+  border-radius:0 !important;
+}
+.client-card,.logo-card,.step,.cc{--cut:13px}
+.ba-card,.faq-item,.region{--cut:20px}
+/* box-shadow is clipped away by clip-path, so elevate with a shape-matching drop-shadow */
+.val-card,.region,.cc,.step,.svc-detail{transition:transform .3s,border-color .3s,filter .3s,background .3s}
+.val-card:hover,.region:hover,.cc:hover,.step:hover,.svc-detail:hover{filter:drop-shadow(0 14px 26px rgba(19,40,63,.16))}
+.faq-item[open]{filter:drop-shadow(0 10px 24px rgba(19,40,63,.1))}
+
 @media(max-width:900px){
  .vhero>.container{grid-template-columns:1fr;gap:34px}
  .hero-card{max-width:460px}
