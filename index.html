@@ -521,9 +521,81 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.65);padding:54px 0 30
 }
 .vhero h1,.vhero .lead,.statement h2,.statement p,.vcta h2,.sec-title,.sec-desc,.ba-body h3,.ba-body p,.pillar .pk{word-break:keep-all}
 @media(prefers-reduced-motion:reduce){.media-bg video{display:none}}
+
+/* ============ REFERENCE-STYLE HERO: intro loader, motion, glass card, marquee ============ */
+body.lock{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:9999;background:#06080c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;transition:opacity .9s ease,visibility .9s}
+#intro.done{opacity:0;visibility:hidden}
+#intro .iline{position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(255,255,255,.07)}
+#intro .star{width:72px;height:72px;animation:spin 3s linear infinite}
+#intro.done .star{animation:none;transform:scale(1.4);opacity:0;transition:.9s}
+@keyframes spin{to{transform:rotate(360deg)}}
+#intro .star svg{width:100%;height:100%;filter:drop-shadow(0 0 16px rgba(200,134,43,.6))}
+.intro-meta{position:relative;z-index:2;display:flex;align-items:baseline;gap:16px;color:#fff}
+#introPct{font-size:clamp(34px,5vw,46px);font-weight:800;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.intro-load{font-size:12px;letter-spacing:5px;color:rgba(255,255,255,.45);text-transform:uppercase}
+.intro-brand{position:absolute;bottom:40px;z-index:2;font-size:13px;letter-spacing:4px;font-weight:700;color:rgba(255,255,255,.55)}
+.intro-brand b{color:var(--accent)}
+
+/* hero layout + darker cinematic scrim */
+.vhero .scrim{background:linear-gradient(100deg,rgba(4,7,12,.95) 0%,rgba(5,10,18,.7) 44%,rgba(5,10,18,.34) 72%,rgba(5,10,18,.7) 100%),linear-gradient(0deg,rgba(4,7,12,.92),transparent 42%)}
+.vhero>.container{display:grid;grid-template-columns:1.3fr .82fr;gap:44px;align-items:center}
+.hero-content{max-width:none}
+.hero-eye{display:inline-flex;align-items:center;gap:12px;font-size:13px;letter-spacing:4px;font-weight:700;text-transform:uppercase;color:var(--accent);margin-bottom:26px}
+.hero-eye .ast{font-size:16px}
+.hero-title{font-size:clamp(34px,5.2vw,64px);font-weight:800;line-height:1.12;letter-spacing:-1.6px;margin-bottom:24px;word-break:keep-all}
+.hero-title .line{display:block;overflow:hidden;padding-bottom:2px}
+.hero-title .li{display:block;transform:translateY(118%);transition:transform .95s cubic-bezier(.2,.9,.24,1)}
+.hero-title .thin{font-weight:300;color:rgba(255,255,255,.86)}
+.hero-in .hero-title .li{transform:translateY(0)}
+.hero-in .hero-title .line:nth-child(2) .li{transition-delay:.1s}
+.hero-up{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.9,.24,1)}
+.hero-in .hero-up{opacity:1;transform:none}
+.hero-in .hero-up.d1{transition-delay:.3s}.hero-in .hero-up.d2{transition-delay:.42s}.hero-in .hero-up.d3{transition-delay:.54s}.hero-in .hero-up.d4{transition-delay:.66s}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn-grad{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:40px;border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:15px;color:#2a1c08;background:linear-gradient(135deg,#f3ddb0,#d79a3c 60%,#c8862b);box-shadow:0 10px 30px rgba(200,134,43,.3);transition:.3s}
+.btn-grad:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(200,134,43,.45)}
+.btn-glass{display:inline-flex;align-items:center;gap:11px;padding:15px 24px 15px 16px;border-radius:40px;cursor:pointer;font-family:inherit;font-weight:600;font-size:15px;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(6px);transition:.3s}
+.btn-glass:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
+.btn-glass .pl{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:10px}
+
+/* glass quote card with beveled corner */
+.hero-card{position:relative;align-self:center;background:rgba(9,15,25,.52);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px);border-radius:16px;padding:28px 26px;color:#fff;--c:22px;clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%);box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.hero-card .hc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.hero-card .hc-top .t{font-size:17px;font-weight:700}
+.hero-card .hc-top .ast{color:var(--accent);font-size:18px}
+.hc-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px}
+.hc-row .k{color:rgba(255,255,255,.55)}
+.hc-row .v{font-weight:600;color:#fff}
+.hc-chip{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);border:1px solid rgba(200,134,43,.5);border-radius:30px;padding:3px 11px;margin-left:6px}
+.hc-btn{display:block;width:100%;text-align:center;margin-top:20px;padding:15px;border-radius:10px;background:#fff;color:#0c1c2e;font-weight:800;font-size:15px;transition:.25s;cursor:pointer}
+.hc-btn:hover{background:var(--accent);color:#fff}
+.hc-note{font-size:11.5px;color:rgba(255,255,255,.4);margin-top:12px;line-height:1.5}
+
+/* marquee band */
+.marquee{position:relative;overflow:hidden;background:#06080c;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);padding:24px 0}
+.marquee-track{display:flex;align-items:center;gap:36px;width:max-content;animation:marq 28s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee .mi{font-size:clamp(24px,2.9vw,42px);font-weight:800;letter-spacing:-.5px;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.26);white-space:nowrap}
+.marquee .mi.fill{color:#fff;-webkit-text-stroke:0}
+.marquee .ast{color:var(--accent);-webkit-text-stroke:0;font-size:clamp(18px,2vw,26px)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+@media(max-width:900px){
+ .vhero>.container{grid-template-columns:1fr;gap:34px}
+ .hero-card{max-width:460px}
+}
 </style>
 </head>
 <body>
+<div id="intro">
+  <div class="iline"></div>
+  <div class="star" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><defs><linearGradient id="gst" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3ddb0"/><stop offset="1" stop-color="#c8862b"/></linearGradient></defs><path d="M50 2 C54 34 66 46 98 50 C66 54 54 66 50 98 C46 66 34 54 2 50 C34 46 46 34 50 2 Z" fill="url(#gst)"/></svg>
+  </div>
+  <div class="intro-meta"><span id="introPct">0%</span><span class="intro-load">Loading</span></div>
+  <div class="intro-brand">UNO<b>GLOBAL</b></div>
+</div>
 <header id="header">
   <div class="container nav-wrap">
     <div class="logo" onclick="goPage('home')">UNO<span>GLOBAL</span></div>
@@ -575,13 +647,30 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.65);padding:54px 0 30
     <div class="media-bg"><video autoplay muted loop playsinline preload="auto" poster="images/hero.jpg"><source src="videos/ai-hero-loop.mp4" type="video/mp4"></video><div class="scrim"></div></div>
     <div class="container">
       <div class="hero-content">
-        <span class="eyebrow2 reveal">Global Logistics Partner</span>
-        <h1 class="reveal"><span data-lang="ko">세계를 잇는 신뢰의 물류<span class="thin">(주)유노글로벌</span></span><span data-lang="en">Connecting the World<span class="thin">with Trusted Logistics</span></span></h1>
-        <p class="lead reveal"><span data-lang="ko">해상운송부터 항공운송, 벌크·프로젝트 화물, 물류 컨설팅까지. 고객의 화물을 가장 안전하고 빠르게 세계 어디로든 연결합니다.</span><span data-lang="en">From sea and air freight to bulk &amp; project cargo and logistics consulting — we deliver your cargo safely and swiftly anywhere in the world.</span></p>
-        <div class="hero-btns reveal">
-          <button class="btn btn-primary" onclick="goPage('svc-sea')"><span data-lang="ko">서비스 보기</span><span data-lang="en">Our Services</span></button>
-          <button class="btn btn-ghost" onclick="goPage('about-location')"><span data-lang="ko">상담 문의</span><span data-lang="en">Get in Touch</span></button>
+        <span class="hero-eye hero-up d1"><span class="ast">✱</span> Global Logistics Partner</span>
+        <h1 class="hero-title">
+          <span data-lang="ko">
+            <span class="line"><span class="li">세계를 잇는 신뢰의 물류</span></span>
+            <span class="line"><span class="li thin">(주)유노글로벌</span></span>
+          </span>
+          <span data-lang="en">
+            <span class="line"><span class="li">Connecting the World</span></span>
+            <span class="line"><span class="li thin">with Trusted Logistics</span></span>
+          </span>
+        </h1>
+        <p class="lead hero-up d2"><span data-lang="ko">해상운송부터 항공운송, 벌크·프로젝트 화물, 물류 컨설팅까지. 고객의 화물을 가장 안전하고 빠르게 세계 어디로든 연결합니다.</span><span data-lang="en">From sea and air freight to bulk &amp; project cargo and logistics consulting — we deliver your cargo safely and swiftly anywhere in the world.</span></p>
+        <div class="hero-cta hero-up d3">
+          <button class="btn-grad" onclick="goPage('svc-sea')"><span data-lang="ko">서비스 보기</span><span data-lang="en">Our Services</span> →</button>
+          <button class="btn-glass" onclick="goPage('about-location')"><span class="pl">▶</span><span data-lang="ko">상담 문의</span><span data-lang="en">Get in Touch</span></button>
         </div>
+      </div>
+      <div class="hero-card hero-up d4">
+        <div class="hc-top"><span class="t"><span data-lang="ko">빠른 견적 문의</span><span data-lang="en">Quick Quote</span></span><span class="ast">✱</span></div>
+        <div class="hc-row"><span class="k"><span data-lang="ko">운송 형태</span><span data-lang="en">Mode</span></span><span class="v"><span data-lang="ko">해상 · 항공</span><span data-lang="en">Sea · Air</span><span class="hc-chip">FCL·LCL</span></span></div>
+        <div class="hc-row"><span class="k"><span data-lang="ko">구간</span><span data-lang="en">Route</span></span><span class="v"><span data-lang="ko">출발지 → 도착지</span><span data-lang="en">Origin → Destination</span></span></div>
+        <div class="hc-row"><span class="k"><span data-lang="ko">화물</span><span data-lang="en">Cargo</span></span><span class="v"><span data-lang="ko">품목 · 중량 · 물량</span><span data-lang="en">Item · Weight · Volume</span></span></div>
+        <a class="hc-btn" href="mailto:98101531@naver.com?subject=물류 상담 문의 (UNO Global)&body=안녕하세요, 유노글로벌에 물류 상담을 문의드립니다.%0D%0A%0D%0A■ 회사명/성함:%0D%0A■ 연락처:%0D%0A■ 운송 형태 (해상/항공):%0D%0A■ 출발지 / 도착지:%0D%0A■ 화물 정보 (품목/중량/물량):%0D%0A■ 문의 내용:%0D%0A"><span data-lang="ko">이메일로 견적 요청</span><span data-lang="en">Request a Quote</span></a>
+        <p class="hc-note"><span data-lang="ko">* 전문 담당자가 영업일 기준 신속하게 회신해 드립니다.</span><span data-lang="en">* Our specialists reply promptly on business days.</span></p>
       </div>
     </div>
     <div class="hero-bar">
@@ -594,6 +683,13 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.65);padding:54px 0 30
     </div>
     <div class="scroll-cue">SCROLL</div>
   </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="mi fill">TRANSFORMING GLOBAL LOGISTICS</span><span class="ast">✱</span><span class="mi">세계를 잇는 신뢰의 물류</span><span class="ast">✱</span><span class="mi fill">SEA · AIR · BULK · CONSULTING</span><span class="ast">✱</span><span class="mi">UNO GLOBAL</span><span class="ast">✱</span>
+      <span class="mi fill">TRANSFORMING GLOBAL LOGISTICS</span><span class="ast">✱</span><span class="mi">세계를 잇는 신뢰의 물류</span><span class="ast">✱</span><span class="mi fill">SEA · AIR · BULK · CONSULTING</span><span class="ast">✱</span><span class="mi">UNO GLOBAL</span><span class="ast">✱</span>
+    </div>
+  </div>
 
   <section class="about" id="about">
     <div class="container split">
@@ -2045,6 +2141,36 @@ function switchTab(group,idx,btn){
   let saved='ko';try{saved=localStorage.getItem('site_lang')||'ko';}catch(e){}
   showPage(location.hash.replace('#','')||'home');
   applyLang(saved);
+})();
+</script>
+<script>
+/* Intro loader + hero entrance (reference-style) */
+(function(){
+  var intro=document.getElementById('intro');
+  var pct=document.getElementById('introPct');
+  function revealHero(){var h=document.getElementById('home');if(h)h.classList.add('hero-in');}
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!intro){revealHero();return;}
+  if(reduce){intro.classList.add('done');revealHero();setTimeout(function(){if(intro.parentNode)intro.parentNode.removeChild(intro);},200);return;}
+  document.body.classList.add('lock');
+  var p=0;
+  var timer=setInterval(function(){
+    p+=Math.max(1,Math.round((100-p)*0.08));
+    if(p>=100)p=100;
+    if(pct)pct.textContent=p+'%';
+    if(p>=100){
+      clearInterval(timer);
+      setTimeout(function(){
+        intro.classList.add('done');
+        document.body.classList.remove('lock');
+        revealHero();
+        setTimeout(function(){if(intro.parentNode)intro.parentNode.removeChild(intro);},1000);
+      },340);
+    }
+  },60);
+  setTimeout(function(){ /* safety */
+    if(intro && !intro.classList.contains('done')){clearInterval(timer);intro.classList.add('done');document.body.classList.remove('lock');revealHero();}
+  },5000);
 })();
 </script>
 </body>
