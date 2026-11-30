@@ -598,6 +598,18 @@ body.lock{overflow:hidden}
  .vhero>.container{grid-template-columns:1fr;gap:34px}
  .hero-card{max-width:460px}
 }
+/* ---- Hero video slideshow + bottom-anchored title ---- */
+.hero-slides .hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;z-index:0}
+.hero-slides .hero-slide.on{opacity:1}
+.vhero .scrim{z-index:1;background:linear-gradient(180deg,rgba(5,9,15,.5) 0%,rgba(5,9,15,0) 16%,rgba(5,9,15,0) 44%,rgba(5,9,15,.6) 78%,rgba(4,7,12,.88) 100%),linear-gradient(90deg,rgba(4,7,12,.52) 0%,rgba(4,7,12,.1) 42%,rgba(4,7,12,0) 72%)}
+.vhero>.container{align-items:end;padding-top:92px;padding-bottom:60px}
+.hero-dots{display:flex;gap:9px;margin-bottom:24px}
+.hero-dot{width:30px;height:4px;border-radius:3px;border:none;padding:0;cursor:pointer;background:rgba(255,255,255,.34);transition:.35s}
+.hero-dot.on{background:var(--accent);width:48px}
+.hero-card{background:rgba(9,15,25,.4);border-color:rgba(255,255,255,.2);backdrop-filter:blur(18px)}
+.vhero .hero-title{font-size:clamp(32px,5vw,60px);text-shadow:0 2px 26px rgba(0,0,0,.45)}
+.vhero .hero-eye,.vhero .lead{text-shadow:0 1px 16px rgba(0,0,0,.5)}
+@media(max-width:900px){.vhero>.container{align-items:stretch;padding-top:100px;padding-bottom:40px}}
 </style>
 </head>
 <body>
@@ -657,9 +669,23 @@ body.lock{overflow:hidden}
 <!-- ===================== HOME ===================== -->
 <div class="page active" id="page-home">
   <section class="vhero" id="home">
-    <div class="media-bg"><video autoplay muted loop playsinline preload="auto" poster="images/poster-hero.jpg"><source src="videos/stock-hero.mp4" type="video/mp4"></video><div class="scrim"></div></div>
+    <div class="media-bg hero-slides">
+      <video class="hero-slide on" autoplay muted loop playsinline preload="auto" poster="images/poster-hero.jpg"><source src="videos/stock-hero.mp4" type="video/mp4"></video>
+      <video class="hero-slide" muted loop playsinline preload="none" poster="images/poster-stock-hero2.jpg"><source src="videos/stock-hero2.mp4" type="video/mp4"></video>
+      <video class="hero-slide" muted loop playsinline preload="none" poster="images/poster-stock-hero3.jpg"><source src="videos/stock-hero3.mp4" type="video/mp4"></video>
+      <video class="hero-slide" muted loop playsinline preload="none" poster="images/poster-stock-hero4.jpg"><source src="videos/stock-hero4.mp4" type="video/mp4"></video>
+      <video class="hero-slide" muted loop playsinline preload="none" poster="images/poster-stock-hero5.jpg"><source src="videos/stock-hero5.mp4" type="video/mp4"></video>
+      <div class="scrim"></div>
+    </div>
     <div class="container">
       <div class="hero-content">
+        <div class="hero-dots hero-up" role="tablist" aria-label="hero videos">
+          <button class="hero-dot on" aria-label="1"></button>
+          <button class="hero-dot" aria-label="2"></button>
+          <button class="hero-dot" aria-label="3"></button>
+          <button class="hero-dot" aria-label="4"></button>
+          <button class="hero-dot" aria-label="5"></button>
+        </div>
         <span class="hero-eye hero-up d1"><span class="ast">✱</span> Global Logistics Partner</span>
         <h1 class="hero-title">
           <span data-lang="ko">
@@ -684,14 +710,6 @@ body.lock{overflow:hidden}
         <div class="hc-row"><span class="k"><span data-lang="ko">화물</span><span data-lang="en">Cargo</span></span><span class="v"><span data-lang="ko">품목 · 중량 · 물량</span><span data-lang="en">Item · Weight · Volume</span></span></div>
         <a class="hc-btn" href="mailto:98101531@naver.com?subject=물류 상담 문의 (UNO Global)&body=안녕하세요, 유노글로벌에 물류 상담을 문의드립니다.%0D%0A%0D%0A■ 회사명/성함:%0D%0A■ 연락처:%0D%0A■ 운송 형태 (해상/항공):%0D%0A■ 출발지 / 도착지:%0D%0A■ 화물 정보 (품목/중량/물량):%0D%0A■ 문의 내용:%0D%0A"><span data-lang="ko">이메일로 견적 요청</span><span data-lang="en">Request a Quote</span></a>
         <p class="hc-note"><span data-lang="ko">* 전문 담당자가 영업일 기준 신속하게 회신해 드립니다.</span><span data-lang="en">* Our specialists reply promptly on business days.</span></p>
-      </div>
-    </div>
-    <div class="hero-bar">
-      <div class="container">
-        <div class="hb"><b>24/7</b><span data-lang="ko">실시간 물류 대응</span><span data-lang="en">Real-Time Support</span></div>
-        <div class="hb"><b>Global</b><span data-lang="ko">전 세계 운송 네트워크</span><span data-lang="en">Worldwide Network</span></div>
-        <div class="hb"><b>Sea·Air</b><span data-lang="ko">해상·항공 통합 운송</span><span data-lang="en">Integrated Sea &amp; Air</span></div>
-        <div class="hb"><b>100%</b><span data-lang="ko">고객 중심 맞춤 서비스</span><span data-lang="en">Client-Focused Service</span></div>
       </div>
     </div>
     <div class="scroll-cue">SCROLL</div>
@@ -2184,6 +2202,31 @@ function switchTab(group,idx,btn){
   setTimeout(function(){ /* safety */
     if(intro && !intro.classList.contains('done')){clearInterval(timer);intro.classList.add('done');document.body.classList.remove('lock');revealHero();}
   },5000);
+})();
+</script>
+<script>
+/* Hero video slideshow: crossfade through clips, lazy play/pause */
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.vhero .hero-slide'));
+  if(slides.length<2) return;
+  var dots=[].slice.call(document.querySelectorAll('.vhero .hero-dot'));
+  var i=0,timer,INT=6500;
+  function play(v){try{var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
+  function show(n){
+    if(n===i) return;
+    var cur=slides[i], nx=slides[n];
+    try{nx.currentTime=0;}catch(e){}
+    play(nx);
+    nx.classList.add('on'); cur.classList.remove('on');
+    if(dots[i])dots[i].classList.remove('on'); if(dots[n])dots[n].classList.add('on');
+    setTimeout(function(){ if(cur!==slides[i]){ try{cur.pause();}catch(e){} } },1300);
+    i=n;
+  }
+  function next(){ show((i+1)%slides.length); }
+  play(slides[0]);
+  timer=setInterval(next,INT);
+  dots.forEach(function(d,n){ d.addEventListener('click',function(){ clearInterval(timer); show(n); timer=setInterval(next,INT); }); });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){clearInterval(timer);} else {clearInterval(timer);timer=setInterval(next,INT);} });
 })();
 </script>
 </body>
